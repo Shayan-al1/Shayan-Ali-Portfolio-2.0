@@ -1,0 +1,111 @@
+@import 'tailwindcss' source('./');
+
+@theme {
+  --font-sans: 'Funnel Display', system-ui, sans-serif;
+
+  --color-paper: light-dark(#d3d4d3, #1d1e1f);
+  --color-ink: light-dark(#141515, #f0f1ef);
+  --color-soft: light-dark(#474949, #b0b3b2);
+
+  /* the list sits beside the sheet from here up, and under it below */
+  --breakpoint-desk: 821px;
+
+  --ease-fold: cubic-bezier(0.3, 0, 0.1, 1);
+  --default-transition-timing-function: ease;
+}
+
+/* desktop windows that are short on height */
+@custom-variant short (@media (min-width: 821px) and (max-height: 900px));
+@custom-variant shorter (@media (min-width: 821px) and (max-height: 700px));
+@custom-variant shortest (@media (min-width: 821px) and (max-height: 480px));
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
+  * {
+    min-width: 0;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    overflow: hidden;
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  button {
+    cursor: pointer;
+    text-align: left;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
+  }
+}
+
+/* shared by the links and buttons inside the page */
+@utility text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* range inputs can only be styled through vendor pseudo-elements; --p is the played share */
+@utility seek {
+  --p: 0%;
+  --track: linear-gradient(
+    90deg,
+    var(--color-ink) var(--p),
+    color-mix(in srgb, var(--color-ink) 25%, transparent) var(--p)
+  );
+  appearance: none;
+  background: none;
+  cursor: pointer;
+  &::-webkit-slider-runnable-track {
+    height: 3px;
+    border-radius: 2px;
+    background: var(--track);
+  }
+  &::-moz-range-track {
+    height: 3px;
+    border-radius: 2px;
+    background: var(--track);
+  }
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 15px;
+    height: 15px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: var(--color-ink);
+  }
+  &::-moz-range-thumb {
+    width: 15px;
+    height: 15px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-ink);
+  }
+}
