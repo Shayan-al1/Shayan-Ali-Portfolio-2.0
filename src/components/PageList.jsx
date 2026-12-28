@@ -4,6 +4,7 @@ import { still } from '../paper/motion.js'
 import Contact from './Contact.jsx'
 import Experience from './Experience.jsx'
 import Project from './Project.jsx'
+import Skills from './Skills.jsx'
 
 export default function PageList({
   ref,
@@ -15,6 +16,7 @@ export default function PageList({
   onWatch,
   onSwitchVersion,
   onEmail,
+  onHighlight,
 }) {
   const rows = useRef([])
   const anyOpen = open >= 0
@@ -45,6 +47,8 @@ export default function PageList({
   }, [open])
 
   const body = (page, isOpen) => {
+    if (page.id === 'skills')
+      return <Skills isOpen={isOpen} compact={anyOpen} noGl={noGl} onHighlight={onHighlight} />
     if (page.id === 'cv') return <Experience compact={anyOpen} noGl={noGl} />
     if (page.id === 'hello') return <Contact onEmail={onEmail} />
     return (
@@ -71,7 +75,7 @@ export default function PageList({
             ref={(el) => {
               rows.current[i] = el
             }}
-            className={page.gap ? 'mt-1.5 desk:mt-[clamp(8px,2vh,20px)]' : ''}
+            className={`scroll-mb-12 ${page.gap ? 'mt-1.5 desk:mt-[clamp(8px,2vh,20px)]' : ''}`}
           >
             <button
               aria-expanded={isOpen}

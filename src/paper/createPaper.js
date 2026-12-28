@@ -397,6 +397,7 @@ export function createPaper({ canvas, slot, onCrumple, onTap, onClip, onPlayback
     if (mode !== 'crush' && c < 0.5) U.soak.value = Math.min(1, U.soak.value + dt / 1.1)
     ;[U.map.value, U.ratio.value] = sheet()
     report()
+    if (shown === 'skills') prints.fade(ease(9))
 
     /* fit it to its place on the page, or to the window */
     const z = zoomed
@@ -543,6 +544,10 @@ export function createPaper({ canvas, slot, onCrumple, onTap, onClip, onPlayback
       if (mode === 'land' || mode === 'leave') return
       if (wanted !== shown) mode = 'crush'
       else if (mode === 'crush') mode = 'open'
+    },
+    /* keep one group of skills inked, or all of them for null */
+    highlight(group) {
+      prints.highlight(group)
     },
     setZoom(next) {
       zoomed = next

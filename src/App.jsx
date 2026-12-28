@@ -57,6 +57,8 @@ export default function App() {
     setZoomed(next)
   }, [])
 
+  const highlight = useCallback((group) => paper.current?.highlight(group), [])
+
   useEffect(() => {
     const made = createPaper({
       canvas: canvas.current,
@@ -122,6 +124,7 @@ export default function App() {
           onWatch={() => changeZoom(true)}
           onSwitchVersion={() => setView((v) => ({ ...v, old: !v.old }))}
           onEmail={() => paper.current?.sendOff()}
+          onHighlight={highlight}
         />
         <Sheet ref={slot} print={print} zoomed={zoomed} hasClip={hasClip} noGl={noGl} />
         <PlayerBar

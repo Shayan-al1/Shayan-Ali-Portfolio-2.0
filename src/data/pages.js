@@ -99,17 +99,38 @@ export const jobs = [
 ]
 
 export const facts = [
-  [
-    'What I work with',
-    'React, Shopify Liquid, JavaScript, Tailwind, GSAP, Three.js, Squarespace, Google Cloud, Cloudflare.',
-  ],
   ['Iqra University', 'BS Software Engineering, 2020 to 2025.'],
+]
+
+/* `print` holds the lines on the sheet, each set as wide as the sheet allows */
+export const skills = [
+  {
+    title: 'Frontend',
+    text: 'React, TypeScript, JavaScript, Tailwind, HTML and CSS.',
+    print: ['React TypeScript', 'JavaScript Tailwind'],
+  },
+  {
+    title: 'Shopify, WordPress and CMS',
+    text: 'Liquid themes, app blocks, storefront widgets, WooCommerce, Squarespace.',
+    print: ['Shopify WordPress', 'WooCommerce Squarespace'],
+  },
+  {
+    title: 'Animation',
+    text: 'Three.js, GSAP, ScrollTrigger.',
+    print: ['Three.js GSAP'],
+  },
+  {
+    title: 'Cloud and tools',
+    text: 'Google Cloud, Cloudflare, Vercel, Git. Claude and Codex for AI-assisted work.',
+    print: ['Google Cloud Cloudflare'],
+  },
 ]
 
 /* everything in the list, in order */
 export const pages = [
   ...projects,
-  { id: 'cv', name: 'Experience', gap: true },
+  { id: 'skills', name: 'Skills', gap: true },
+  { id: 'cv', name: 'Experience' },
   { id: 'hello', name: 'Contact' },
 ]
 
