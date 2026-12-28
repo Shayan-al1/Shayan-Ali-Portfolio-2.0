@@ -38,8 +38,8 @@ export const projects = [
     id: 'presia',
     name: 'Shopify apps',
     cover: 'jpg',
-    text: 'The admin screens merchants use to set up three Shopify apps.',
-    role: 'At Glacier Agency, React and Tailwind',
+    text: 'Three live apps: prescription glasses, face measurement by camera and product options. I built the front end, connected the database and handled deployment.',
+    role: 'At Glacier Agency. React, Liquid, Tailwind, Google Cloud',
     links: [
       ['Presia', 'https://apps.shopify.com/presia'],
       ['Alira', 'https://apps.shopify.com/alira'],
