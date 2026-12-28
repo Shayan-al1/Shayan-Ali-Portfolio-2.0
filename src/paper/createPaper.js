@@ -17,7 +17,7 @@ import {
   WebGLRenderTarget,
 } from 'three'
 import { createClips } from './clips.js'
-import { clamp, mix, smooth, still } from './motion.js'
+import { beside, clamp, mix, smooth, still } from './motion.js'
 import { createPrints } from './prints.js'
 import {
   H,
@@ -181,10 +181,13 @@ export function createPaper({ canvas, slot, onCrumple, onTap, onClip, onPlayback
   /* ---------- layout and theme ---------- */
   let vw = 1
   let vh = 1
+  /* the height of the controls under the full-size view */
+  let bar = 0
   let rect
   const size = () => {
     vw = innerWidth
     vh = innerHeight
+    bar = 3.25 * parseFloat(getComputedStyle(document.documentElement).fontSize)
     gl.setPixelRatio(Math.min(devicePixelRatio || 1, TIERS[tier][0]))
     gl.setSize(vw, vh, false)
     cam.aspect = U.asp.value = vw / vh
@@ -195,7 +198,7 @@ export function createPaper({ canvas, slot, onCrumple, onTap, onClip, onPlayback
     const [r, g, b] = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g).map(Number)
     U.bg.value.setRGB(r / 255, g / 255, b / 255)
     const dark = r < 128
-    U.deep.value = dark ? 0.55 : innerWidth <= 820 ? 0.13 : 0.27
+    U.deep.value = dark ? 0.55 : beside.matches ? 0.27 : 0.13
     U.dim.value = dark ? 0.93 : 1
   }
   const slotObserver = new ResizeObserver(size)
@@ -373,15 +376,15 @@ export function createPaper({ canvas, slot, onCrumple, onTap, onClip, onPlayback
     const z = zoomed
     const px = 2 / vh
     const w = z ? vw : rect.width
-    const h = z ? vh : rect.height
+    const h = z ? vh - bar : rect.height
     const cx = z ? vw / 2 : rect.left + rect.width / 2
-    const cy = z ? vh / 2 : rect.top + rect.height / 2 - (vw > 820 ? 10 : 0)
+    const cy = z ? (vh - bar) / 2 : rect.top + rect.height / 2 - (beside.matches ? 10 : 0)
     const side = z && vw < vh * 0.8
     U.clean.value += ((z ? 1 : 0) - U.clean.value) * ease(4)
     rz += ((side ? -PI / 2 : 0) - rz) * ease(4)
-    const ts = (side ? Math.min(h / W, w / H) : Math.min(w / W, h / H)) * px * (z ? 0.86 : 0.9)
+    const ts = (side ? Math.min(h / W, w / H) : Math.min(w / W, h / H)) * px * (z ? 0.92 : 0.9)
     const tx = (cx - vw / 2) * px
-    const ty = (vh / 2 - cy) * px + (z ? 0.03 : 0)
+    const ty = (vh / 2 - cy) * px
     if (x === null) {
       x = tx
       y = ty

@@ -110,7 +110,7 @@ export default function App() {
   return (
     <>
       <canvas ref={canvas} aria-hidden="true" className="fixed inset-0 h-full w-full" />
-      <main className="relative grid h-full grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(150px,1fr)_minmax(0,auto)] gap-2 px-5 pt-4 pb-3 desk:grid-cols-[minmax(300px,27vw)_minmax(0,1fr)] desk:grid-rows-[auto_minmax(0,1fr)] desk:gap-x-[2vw] desk:gap-y-[clamp(14px,3.4vh,36px)] desk:px-[clamp(20px,3.2vw,56px)] desk:py-[clamp(18px,4vh,44px)]">
+      <main className="relative grid h-full grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(150px,1fr)_minmax(0,auto)] gap-2 px-5 pt-4 pb-3 desk:grid-cols-[minmax(min(18.75rem,42vw),27vw)_minmax(0,1fr)] desk:grid-rows-[auto_minmax(0,1fr)] desk:gap-x-[2vw] desk:gap-y-[clamp(14px,3.4vh,36px)] desk:px-[clamp(20px,3.2vw,56px)] desk:py-[clamp(18px,4vh,44px)]">
         <Header homeRef={home} hidden={zoomed} onHome={() => select(HOME)} />
         <PageList
           ref={list}

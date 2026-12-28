@@ -3,7 +3,7 @@ import { facts, jobs } from '../data/pages.js'
 export default function Experience({ compact, noGl }) {
   const dd = `mb-2 text-soft ${compact ? 'short:mb-[5px]' : ''}`
   return (
-    <dl className={`max-w-[44ch] ${compact ? 'short:text-[15px] short:leading-[1.4]' : ''}`}>
+    <dl className={`max-w-[44ch] ${compact ? 'short:text-[.9375rem] short:leading-[1.4]' : ''}`}>
       {jobs.map((job) => (
         <div key={job.company}>
           <dt className="font-semibold">

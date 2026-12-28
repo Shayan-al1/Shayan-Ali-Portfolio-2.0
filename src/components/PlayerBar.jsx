@@ -25,10 +25,10 @@ export default function PlayerBar({ ref, paper, visible, onClose }) {
 
   return (
     <div
-      className={`fixed inset-x-0 bottom-[max(4px,env(safe-area-inset-bottom))] z-2 mx-auto w-[min(680px,100%_-_40px)] items-center gap-[18px] ${visible ? 'flex' : 'hidden'}`}
+      className={`fixed inset-x-0 bottom-[max(4px,env(safe-area-inset-bottom))] z-2 mx-auto w-[min(42.5rem,100%_-_40px)] items-center gap-[18px] ${visible ? 'flex' : 'hidden'}`}
     >
       <button
-        className="min-h-11 min-w-[52px] font-semibold"
+        className="min-h-11 min-w-[3.25rem] font-semibold"
         onClick={() => paper.current?.togglePlay()}
       >
         {playing ? 'Pause' : 'Play'}
@@ -45,7 +45,7 @@ export default function PlayerBar({ ref, paper, visible, onClose }) {
         onPointerDown={() => paper.current?.grabSeek()}
         onChange={(e) => paper.current?.seekTo(Number(e.target.value))}
       />
-      <button className="min-h-11 min-w-[52px] text-right font-semibold" onClick={onClose}>
+      <button className="min-h-11 min-w-[3.25rem] text-right font-semibold" onClick={onClose}>
         Close
       </button>
     </div>

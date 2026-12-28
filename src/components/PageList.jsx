@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { pages } from '../data/pages.js'
 import { still } from '../paper/motion.js'
 import Contact from './Contact.jsx'
@@ -18,6 +18,21 @@ export default function PageList({
 }) {
   const rows = useRef([])
   const anyOpen = open >= 0
+  /* there is more of the list below, so its last lines fade out */
+  const [more, setMore] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    const check = () => setMore(el.scrollHeight - el.clientHeight - el.scrollTop > 8)
+    const observer = new ResizeObserver(check)
+    observer.observe(el)
+    rows.current.forEach((row) => observer.observe(row))
+    el.addEventListener('scroll', check, { passive: true })
+    return () => {
+      observer.disconnect()
+      el.removeEventListener('scroll', check)
+    }
+  }, [ref])
 
   /* once the row has unfolded, bring all of it into view */
   useEffect(() => {
@@ -46,7 +61,7 @@ export default function PageList({
   return (
     <ul
       ref={ref}
-      className={`relative max-h-[min(58svh,calc(100svh-306px))] [scrollbar-width:none] self-start overflow-auto transition-opacity duration-400 desk:max-h-full desk:self-end shorter:[scrollbar-width:thin] [&::-webkit-scrollbar]:hidden [&_:focus-visible]:-outline-offset-2 ${hidden ? 'invisible opacity-0' : ''}`}
+      className={`relative max-h-[min(58svh,calc(100svh-306px))] [scrollbar-width:none] self-start overflow-auto transition-opacity duration-400 desk:max-h-full desk:self-end shorter:[scrollbar-width:thin] [&::-webkit-scrollbar]:hidden [&_:focus-visible]:-outline-offset-2 ${more ? 'mask-b-from-[calc(100%-3rem)]' : ''} ${hidden ? 'invisible opacity-0' : ''}`}
     >
       {pages.map((page, i) => {
         const isOpen = i === open
@@ -62,9 +77,9 @@ export default function PageList({
               aria-expanded={isOpen}
               aria-controls={`fold-${page.id}`}
               onClick={() => onSelect(i)}
-              className={`block min-h-11 w-full py-[clamp(3px,.6vh,7px)] text-[24px] leading-[1.1] font-medium tracking-[-.02em] transition-opacity duration-300 desk:text-[clamp(25px,min(2.3vw,4.3vh),36px)] short:[transition:opacity_.3s,font-size_.5s,min-height_.5s] ${
+              className={`block min-h-11 w-full py-[clamp(3px,.6vh,7px)] text-[1.5rem] leading-[1.1] font-medium tracking-[-.02em] transition-opacity duration-300 desk:text-[clamp(1.5625rem,min(2.3vw,4.3vh),2.25rem)] short:[transition:opacity_.3s,font-size_.5s,min-height_.5s] ${
                 anyOpen && !isOpen
-                  ? 'opacity-62 hover:opacity-100 short:min-h-8 short:text-[20px] shorter:min-h-6.5 shorter:text-[17px]'
+                  ? 'opacity-62 hover:opacity-100 short:min-h-8 short:text-[1.25rem] shorter:min-h-6.5 shorter:text-[1.0625rem] pointer-coarse:min-h-11!'
                   : ''
               }`}
             >

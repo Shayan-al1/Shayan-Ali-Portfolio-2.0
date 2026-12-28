@@ -22,7 +22,7 @@ export default function Sheet({ ref, print, zoomed, hasClip, noGl }) {
     ? 'Click the sheet to look closer.'
     : 'Click the sheet to look closer. Hold to crumple it.'
   const hintPlace = !zoomed
-    ? 'absolute inset-x-0 bottom-0 max-desk:hidden'
+    ? 'absolute inset-x-0 bottom-0 max-desk:hidden shortest:hidden'
     : hasClip
       ? 'hidden'
       : 'fixed inset-x-0 bottom-2.5'
@@ -35,7 +35,7 @@ export default function Sheet({ ref, print, zoomed, hasClip, noGl }) {
         zoomed ? "cursor-zoom-out outline-none after:fixed after:inset-0 after:content-['']" : 'cursor-zoom-in'
       }`}
     >
-      <p className={`text-center text-[14px] text-soft ${hintPlace}`}>
+      <p className={`text-center text-[.875rem] text-soft ${hintPlace}`}>
         {zoomed ? 'Click anywhere to go back' : invite}
       </p>
     </button>
