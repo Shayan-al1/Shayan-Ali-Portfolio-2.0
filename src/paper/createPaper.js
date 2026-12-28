@@ -34,12 +34,21 @@ import {
 const PI = Math.PI
 const FOV = 30
 
-/* [pixel ratio, grid, grid, shadow samples]: phones start lower, and a slow device steps down by itself */
-const TIERS = [
-  [2, 300, 180, 30],
-  [1.5, 220, 132, 18],
-  [1, 150, 90, 12],
-]
+/*
+  [pixel ratio, grid, grid, shadow samples]. Phones get a coarser grid but every pixel
+  of their screen, so recordings stay sharp. A slow device steps down by itself.
+*/
+const TIERS = matchMedia('(pointer:coarse)').matches
+  ? [
+      [3, 220, 132, 18],
+      [2, 180, 108, 14],
+      [1.5, 150, 90, 12],
+    ]
+  : [
+      [2, 300, 180, 30],
+      [1.5, 220, 132, 18],
+      [1, 150, 90, 12],
+    ]
 
 const vec = (x, y, z) => new Vector3(x, y, z)
 const AXIS_X = vec(1, 0, 0)
@@ -85,7 +94,7 @@ export function createPaper({ canvas, slot, onCrumple, onTap, onClip, onPlayback
   const listeners = new AbortController()
   const on = (target, type, fn) => target.addEventListener(type, fn, { signal: listeners.signal })
 
-  let tier = matchMedia('(pointer:coarse)').matches ? 1 : 0
+  let tier = 0
   const cam = new PerspectiveCamera(FOV, 1, 0.1, 20)
   cam.position.z = 1 / Math.tan((FOV * PI) / 360)
 
@@ -215,6 +224,11 @@ export function createPaper({ canvas, slot, onCrumple, onTap, onClip, onPlayback
   on(matchMedia('(prefers-color-scheme:dark)'), 'change', theme)
   size()
   theme()
+  /* once more when everything is in, in case a style came late */
+  on(window, 'load', () => {
+    size()
+    theme()
+  })
 
   /* ---------- hand ---------- */
   /* land: flying in. leave: flying off. crush, open: changing page. hold: being crumpled by hand */
@@ -324,15 +338,27 @@ export function createPaper({ canvas, slot, onCrumple, onTap, onClip, onPlayback
   let turn = 0
   let landing = null
 
-  const lowerTier = () => {
-    if (tier > 1) return
-    tier++
+  /* a phone saving battery holds every page to 30 frames a second, however little it draws */
+  let capped = false
+  let before = 0
+  const setTier = (next) => {
+    tier = next
     paper.mesh.geometry.dispose()
     paper.mesh.geometry = shadow.mesh.geometry = sheetGeo()
     U.taps.value = TIERS[tier][3]
     size()
     avg = 16
     seen = 0
+  }
+  const adapt = () => {
+    if (capped) return
+    if (before && avg > 30 && avg < 36 && avg > before * 0.93) {
+      capped = true
+      setTier(0)
+    } else if (tier < TIERS.length - 1) {
+      before = avg
+      setTier(tier + 1)
+    }
   }
 
   const tick = (dt) => {
@@ -495,7 +521,7 @@ export function createPaper({ canvas, slot, onCrumple, onTap, onClip, onPlayback
     const raw = time - last
     if (mode !== 'idle' && raw < 250) {
       avg += (raw - avg) * 0.08
-      if (++seen > 30 && avg > 24) lowerTier()
+      if (++seen > 60 && avg > 24) adapt()
     }
     last = time
     tick(Math.min(raw / 1000, 0.05))
@@ -508,7 +534,7 @@ export function createPaper({ canvas, slot, onCrumple, onTap, onClip, onPlayback
       wanted = id
       const next = clips.get(id)
       next?.loadCover()
-      next?.start(tier === 0)
+      next?.start(TIERS[0][0] === 2 && tier === 0)
       if (still || !started) {
         started = true
         swap()

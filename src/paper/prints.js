@@ -1,5 +1,6 @@
 import { CanvasTexture } from 'three'
 import { jobs } from '../data/pages.js'
+import { fontStyles } from '../styles.js'
 
 /* the pages that are typeset on the sheet instead of showing a recording */
 const INK = '#161717'
@@ -73,8 +74,8 @@ export function createPrints(ratio) {
   }
 
   /* draw again once the typeface has arrived */
-  document.fonts
-    ?.load('600 100px "Funnel Display"')
+  fontStyles()
+    .then(() => document.fonts.load('600 100px "Funnel Display"'))
     .then(() => document.fonts.load('500 60px "Funnel Display"'))
     .then(() => {
       if (!disposed) [all.name, all.cv, all.hello].forEach((p) => p.redraw())
