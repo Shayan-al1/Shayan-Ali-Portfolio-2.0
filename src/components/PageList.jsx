@@ -9,12 +9,12 @@ import Skills from './Skills.jsx'
 export default function PageList({
   ref,
   open,
-  old,
+  version,
   hidden,
   noGl,
   onSelect,
   onWatch,
-  onSwitchVersion,
+  onVersion,
   onEmail,
   onHighlight,
 }) {
@@ -54,10 +54,10 @@ export default function PageList({
     return (
       <Project
         project={page}
-        old={isOpen && old}
+        version={isOpen ? version : 0}
         noGl={noGl}
         onWatch={onWatch}
-        onSwitchVersion={onSwitchVersion}
+        onVersion={onVersion}
       />
     )
   }

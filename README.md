@@ -11,7 +11,7 @@ Built with React, Vite, Tailwind CSS and Three.js.
 - `src/components/`: the parts of the page
 - `src/paper/`: the sheet of paper, drawn with Three.js
 - `src/index.css`: Tailwind, with the colours, typeface and breakpoints
-- `public/media/`: a recording and a cover image for each project
+- `public/media/`: a recording and a cover image for each project, old version and app
 - `public/Shayan_Ali_CV.pdf`: the CV behind the Download CV link. Replace it with a file of the same name to update it.
 
 ## Run it locally

@@ -1,5 +1,5 @@
 import { LinearMipmapLinearFilter, NoColorSpace, TextureLoader, VideoTexture } from 'three'
-import { clipUrl, coverUrl, projects } from '../data/pages.js'
+import { clipUrl, coverUrl, printsOf, projects } from '../data/pages.js'
 import { still } from './motion.js'
 
 const loader = new TextureLoader()
@@ -105,4 +105,4 @@ class Clip {
 }
 
 export const createClips = () =>
-  new Map(projects.flatMap((p) => (p.old ? [p, p.old] : [p])).map((p) => [p.id, new Clip(p)]))
+  new Map(projects.flatMap(printsOf).map((p) => [p.id, new Clip(p)]))

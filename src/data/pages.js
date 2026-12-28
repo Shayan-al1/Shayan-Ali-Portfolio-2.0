@@ -6,6 +6,7 @@ export const intro =
 /*
   Each project needs public/media/<id>.mp4 and a cover, public/media/<id>.<cover>.
   A project with an `old` version shows the new one first.
+  A project with `apps` has a recording and cover for each app instead, and shows the first one first.
 */
 export const projects = [
   {
@@ -37,13 +38,30 @@ export const projects = [
   {
     id: 'presia',
     name: 'Shopify apps',
-    cover: 'jpg',
-    text: 'Three live apps: prescription glasses, face measurement by camera and product options. I built the front end, connected the database and handled deployment.',
+    text: 'Three live apps. I built the front end, connected the database and handled deployment.',
     role: 'At Glacier Agency. React, Liquid, Tailwind, Google Cloud',
-    links: [
-      ['Presia', 'https://apps.shopify.com/presia'],
-      ['Alira', 'https://apps.shopify.com/alira'],
-      ['Varia', 'https://apps.shopify.com/varia'],
+    apps: [
+      {
+        id: 'presia-app',
+        name: 'Presia',
+        cover: 'jpg',
+        text: 'Sells prescription glasses and contact lenses.',
+        links: [['App Store', 'https://apps.shopify.com/presia']],
+      },
+      {
+        id: 'alira',
+        name: 'Alira',
+        cover: 'jpg',
+        text: 'Measures a shopper’s face by camera.',
+        links: [['App Store', 'https://apps.shopify.com/alira']],
+      },
+      {
+        id: 'varia',
+        name: 'Varia',
+        cover: 'jpg',
+        text: 'Adds priced options to any product.',
+        links: [['App Store', 'https://apps.shopify.com/varia']],
+      },
     ],
   },
   {
@@ -136,6 +154,9 @@ export const pages = [
   { id: 'cv', name: 'Experience' },
   { id: 'hello', name: 'Contact' },
 ]
+
+/* everything a page can put on the sheet; the first one shows when it opens */
+export const printsOf = (page) => page.apps ?? (page.old ? [page, page.old] : [page])
 
 export const coverUrl = (print) => `/media/${print.id}.${print.cover}`
 export const clipUrl = (print) => `/media/${print.id}.mp4`

@@ -3,7 +3,7 @@ import Header from './components/Header.jsx'
 import PageList from './components/PageList.jsx'
 import PlayerBar from './components/PlayerBar.jsx'
 import Sheet from './components/Sheet.jsx'
-import { pages } from './data/pages.js'
+import { pages, printsOf } from './data/pages.js'
 import { createPaper } from './paper/createPaper.js'
 
 /* -1 is the front of the sheet, with the name on it */
@@ -11,7 +11,7 @@ const HOME = -1
 const pageFromHash = () => pages.findIndex((p) => `#${p.id}` === location.hash)
 
 export default function App() {
-  const [view, setView] = useState(() => ({ page: pageFromHash(), old: false }))
+  const [view, setView] = useState(() => ({ page: pageFromHash(), version: 0 }))
   const [zoomed, setZoomed] = useState(false)
   const [hasClip, setHasClip] = useState(false)
   const [noGl, setNoGl] = useState(false)
@@ -27,12 +27,12 @@ export default function App() {
   const zoom = useRef(false)
 
   const current = pages[view.page] ?? null
-  const print = current && view.old ? current.old : current
+  const print = current && printsOf(current)[view.version]
 
   const select = useCallback((next, updateHash = true) => {
     if (next === page.current) next = HOME
     page.current = next
-    setView({ page: next, old: false })
+    setView({ page: next, version: 0 })
     if (updateHash) {
       try {
         history.replaceState(null, '', `#${pages[next]?.id ?? 'top'}`)
@@ -117,12 +117,12 @@ export default function App() {
         <PageList
           ref={list}
           open={view.page}
-          old={view.old}
+          version={view.version}
           hidden={zoomed}
           noGl={noGl}
           onSelect={select}
           onWatch={() => changeZoom(true)}
-          onSwitchVersion={() => setView((v) => ({ ...v, old: !v.old }))}
+          onVersion={(version) => setView((v) => ({ ...v, version }))}
           onEmail={() => paper.current?.sendOff()}
           onHighlight={highlight}
         />
