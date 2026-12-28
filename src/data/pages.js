@@ -22,7 +22,10 @@ export const projects = [
     cover: 'jpg',
     text: 'A redesign concept for a tyre and wheel workshop. One 3D tyre rolls through the whole site.',
     role: 'Version 2.0. React, Three.js, GSAP',
-    links: [['Code', 'https://github.com/Shayan-al1/Moorabbin-Tyres-2.0']],
+    links: [
+      ['Visit the site', 'https://moorabbin-tyres-2-0.vercel.app'],
+      ['Code', 'https://github.com/Shayan-al1/Moorabbin-Tyres-2.0'],
+    ],
     old: {
       id: 'moorabbin-old',
       cover: 'webp',
